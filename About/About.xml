@@ -33,6 +33,16 @@ How to use:
 Limitations:
 Research on the Anomaly tab and Anomaly knowledge research are excluded. Hidden starting research granted separately by a scenario is preserved. No additional mod dependencies are required.
 
+[이전 버전과의 차이점]
+- 원작과 Continued 버전의 시작 기술 수준 선택 기능을 RimWorld 1.7 전용으로 유지보수합니다.
+- Industrial 이상 선택 시 Anomaly 연구가 자동 해금되는 문제를 방지하도록 Anomaly 연구 탭과 지식 연구를 제외합니다.
+- 시나리오가 부여한 숨겨진 시작 연구는 유지합니다.
+
+[Differences from previous versions]
+- Maintains the original and Continued scenario technology selection for RimWorld 1.7 only.
+- Excludes Anomaly-tab and knowledge research to prevent automatic Anomaly unlocks when Industrial or higher is selected.
+- Preserves hidden starting research granted by the scenario.
+
 [설명서]
 한국어: https://github.com/RimWorldLilly/BetterScenarioResearchAndTechLevelOptions/blob/main/README.ko.md
 English: https://github.com/RimWorldLilly/BetterScenarioResearchAndTechLevelOptions/blob/main/README.en.md
