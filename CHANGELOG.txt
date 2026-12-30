@@ -1,3 +1,6 @@
+v1.7.15
+- [빌드] RimWorld 1.7 Release DLL을 .NET SDK 10과 RimWorldModBase 참조 DLL로 재빌드하고 저장소 산출물에 반영.
+
 v1.7.13
 - [빌드] RimWorld 1.7 Release DLL을 .NET SDK 10과 RimWorldModBase 참조 DLL로 재빌드하고 저장소 산출물에 반영.
 
