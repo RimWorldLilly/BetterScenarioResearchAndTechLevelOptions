@@ -1,3 +1,5 @@
+1.7.12 - Fixed version-tag replacement in the build workflow and repaired Manifest and ModSync metadata.
+
 1.7.11 - Rebuilt the RimWorld 1.7 Release assembly.
 
 1.7.10 - Synchronized the patch version with the final main-branch commit count.

@@ -80,12 +80,12 @@ jobs:
 
           $manifestPath = "About/Manifest.xml"
           $manifest = [System.IO.File]::ReadAllText($manifestPath)
-          $manifest = [regex]::Replace($manifest, '(?i)(<version>)[^<]+(</version>)', "`$1$newVersion`$2", 1)
+          $manifest = [regex]::Replace($manifest, '(?i)<version>[^<]+</version>', "<version>$newVersion</version>", 1)
           [System.IO.File]::WriteAllText($manifestPath, $manifest, [System.Text.UTF8Encoding]::new($false))
 
           $modSyncPath = "About/ModSync.xml"
           $modSync = [System.IO.File]::ReadAllText($modSyncPath)
-          $modSync = [regex]::Replace($modSync, '(?i)(<Version>)[^<]+(</Version>)', "`$1$newVersion`$2", 1)
+          $modSync = [regex]::Replace($modSync, '(?i)<Version>[^<]+</Version>', "<Version>$newVersion</Version>", 1)
           [System.IO.File]::WriteAllText($modSyncPath, $modSync, [System.Text.UTF8Encoding]::new($false))
 
           $rootChangelogPath = "CHANGELOG.txt"
