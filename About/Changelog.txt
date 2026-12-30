@@ -1,3 +1,5 @@
+1.7.10 - Synchronized the patch version with the final main-branch commit count.
+
 1.7.8 - RimWorld 1.7 only. Fixed root content loading, assigned a unique Lilly package ID, and removed 1.6 and older content.
 
 # Changelog for BetterScenarioResearchAndTechLevelOptions
