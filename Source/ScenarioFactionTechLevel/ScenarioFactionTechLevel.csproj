@@ -6,12 +6,24 @@
     <AppendRuntimeIdentifierToOutputPath>false</AppendRuntimeIdentifierToOutputPath>
     <DebugType>None</DebugType>
     <LangVersion>latest</LangVersion>
-  <FileVersion>1.7.0</FileVersion><GenerateDependencyFile>false</GenerateDependencyFile><AssemblyVersion>1.7</AssemblyVersion><Product>Better Scenario Research and Tech Level Options (Continued)</Product><Copyright>© large moron 2026 - MIT License</Copyright><Nullable>warnings</Nullable></PropertyGroup>
+    <FileVersion>1.7.0</FileVersion>
+    <GenerateDependencyFile>false</GenerateDependencyFile>
+    <AssemblyVersion>1.7</AssemblyVersion>
+    <Product>Better Scenario Research and Tech Level Options (Continued)</Product>
+    <Copyright>Copyright large moron; MIT License</Copyright>
+    <Nullable>warnings</Nullable>
+    <GameRoot Condition="'$(GameRoot)' == ''">$(MSBuildProjectDirectory)\..\..\..\..</GameRoot>
+    <ReferenceRoot Condition="'$(ReferenceRoot)' == ''">$(GameRoot)</ReferenceRoot>
+  </PropertyGroup>
+
   <ItemGroup>
-    <PackageReference Include="Krafs.Rimworld.Ref">
-      <Version>1.7.4982-unstable</Version>
-      <ExcludeAssets>runtime</ExcludeAssets>
-      <IncludeAssets>compile; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
-    </PackageReference>
+    <Reference Include="Assembly-CSharp">
+      <HintPath>$(ReferenceRoot)\Assembly-CSharp.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityStubs">
+      <HintPath>$(ReferenceRoot)\UnityStubs.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
   </ItemGroup>
-<Target Name="KillRimWorld" BeforeTargets="Clean;Build"><Exec Command="taskkill.exe /F /IM RimWorld.exe /T &gt;nul 2&gt;&amp;1" IgnoreExitCode="true" /></Target></Project>
+</Project>

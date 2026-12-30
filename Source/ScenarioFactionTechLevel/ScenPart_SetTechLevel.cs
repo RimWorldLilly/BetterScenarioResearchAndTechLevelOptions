@@ -19,11 +19,35 @@ public class ScenPart_SetTechLevel : ScenPart
             return;
         }
 
-        Find.FactionManager.OfPlayer.def.techLevel = techLevel;
-        GameComponentScenarioFactionTechLevel.SetTechLevel(techLevel);
+        var playerFaction = Find.FactionManager?.OfPlayer;
+        if (playerFaction?.def == null)
+        {
+            Log.Error("[ScenarioFactionTechLevel] Could not set the player faction tech level because the player faction is unavailable.");
+            return;
+        }
+
+        playerFaction.def.techLevel = techLevel;
+
+        var gameComponent = Current.Game?.GetComponent<GameComponent_ScenarioFactionTechLevel>();
+        if (gameComponent != null)
+        {
+            gameComponent.SetTechLevel(techLevel);
+        }
+        else
+        {
+            Log.Warning("[ScenarioFactionTechLevel] The game component was unavailable while applying the starting tech level. The faction tech level was still updated.");
+        }
+
+        var researchManager = Find.ResearchManager;
+        if (researchManager == null)
+        {
+            Log.Error("[ScenarioFactionTechLevel] Could not complete starting research because the research manager is unavailable.");
+            return;
+        }
+
         foreach (var researchProjectDef in DefDatabase<ResearchProjectDef>.AllDefsListForReading)
         {
-            if (researchProjectDef.tab == ResearchTabDefOf.Anomaly)
+            if (researchProjectDef == null || researchProjectDef.tab == ResearchTabDefOf.Anomaly)
             {
                 continue;
             }
@@ -33,9 +57,24 @@ public class ScenPart_SetTechLevel : ScenPart
                 continue;
             }
 
-            if (techLevel == TechLevel.Archotech || (int)researchProjectDef.techLevel < (int)techLevel)
+            if (techLevel != TechLevel.Archotech && (int)researchProjectDef.techLevel >= (int)techLevel)
             {
-                Find.ResearchManager.FinishProject(researchProjectDef);
+                continue;
+            }
+
+            if (researchProjectDef.IsFinished)
+            {
+                continue;
+            }
+
+            try
+            {
+                // Match vanilla ScenPart_StartingResearch: do not show a completion dialog or letter during game initialization.
+                researchManager.FinishProject(researchProjectDef, false, null, false);
+            }
+            catch (Exception exception)
+            {
+                Log.Error($"[ScenarioFactionTechLevel] Failed to complete starting research '{researchProjectDef.defName}' for tech level '{techLevel}'. Continuing with the remaining projects. {exception}");
             }
         }
     }
