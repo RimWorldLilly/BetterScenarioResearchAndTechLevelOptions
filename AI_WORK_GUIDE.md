@@ -3,11 +3,12 @@
 ## Project
 
 - Mod: Better Scenario Research and Tech Level Options (Continued)
-- PackageId: `Mlie.BetterScenarioResearchAndTechLevelOptions`
-- Target game version for current development: RimWorld 1.7
+- PackageId: `Lilly.BetterScenarioResearchAndTechLevelOptions`
+- Target game version: RimWorld 1.7 only
 - Main assembly: `ScenarioFactionTechLevel.dll`
 - C# project: `Source/ScenarioFactionTechLevel/ScenarioFactionTechLevel.csproj`
 - Build output: `1.7/Assemblies/ScenarioFactionTechLevel.dll`
+- Root `LoadFolders.xml` explicitly loads `/` and `1.7` for v1.7 only.
 
 ## Behavior
 

@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Manifest>
-  <identifier>BetterScenarioResearchAndTechLevelOptions</identifier>
-  <version>1.7.0</version>
+  <identifier>Lilly.BetterScenarioResearchAndTechLevelOptions</identifier>
+  <version>1.7.8</version>
   <dependencies />
   <incompatibleWith />
   <loadBefore />
   <loadAfter />
-  <manifestUri>https://raw.githubusercontent.com/emipa606/BetterScenarioResearchAndTechLevelOptions/master/About/Manifest.xml</manifestUri>
-  <downloadUri>https://github.com/emipa606/BetterScenarioResearchAndTechLevelOptions/releases</downloadUri>
+  <manifestUri>https://raw.githubusercontent.com/RimWorldLilly/BetterScenarioResearchAndTechLevelOptions/main/About/Manifest.xml</manifestUri>
+  <downloadUri>https://github.com/RimWorldLilly/BetterScenarioResearchAndTechLevelOptions/releases</downloadUri>
 </Manifest>

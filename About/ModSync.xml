@@ -1,14 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <ModSyncNinjaData>
   <ID>f9c25e7b-a26b-4123-bd8a-99d77df7a1a2</ID>
-  <ModName>Better Scenario Research and Tech Level Options (Continued)</ModName>
-  <Version>1.7.0</Version>
+  <ModName>Lilly - Better Scenario Research and Tech Level Options</ModName>
+  <Version>1.7.8</Version>
   <SaveBreaking>False</SaveBreaking>
   <Host name="Github">
-    <Owner>emipa606</Owner>
+    <Owner>RimWorldLilly</Owner>
     <Project>BetterScenarioResearchAndTechLevelOptions</Project>
     <AboutDir>About</AboutDir>
     <DownloadFrom>ModSyncMainPage</DownloadFrom>
-    <Branch>master</Branch>
+    <Branch>main</Branch>
   </Host>
 </ModSyncNinjaData>

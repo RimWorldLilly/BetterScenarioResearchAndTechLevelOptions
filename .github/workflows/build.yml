@@ -51,26 +51,56 @@ jobs:
             throw "Build succeeded but $assemblyPath was not created."
           }
 
-      - name: Commit the built assembly
+      - name: Commit a changed assembly and synchronize version metadata
         shell: pwsh
         run: |
-          $changelogPath = "CHANGELOG.txt"
-          $changelog = [System.IO.File]::ReadAllText($changelogPath)
-          $buildNote = "- [빌드] RimWorld 1.7 Release DLL을 .NET SDK 10과 RimWorldModBase 참조 DLL로 재빌드하고 저장소 산출물에 반영."
-          if (-not $changelog.Contains($buildNote)) {
-            $changelog = [regex]::Replace($changelog, '(?m)^(v1\.7\.7\s*)$', "`$1`n$buildNote", 1)
-            [System.IO.File]::WriteAllText($changelogPath, $changelog, [System.Text.UTF8Encoding]::new($false))
-          }
-
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -- "1.7/Assemblies/ScenarioFactionTechLevel.dll" "CHANGELOG.txt"
+          $assemblyPath = "1.7/Assemblies/ScenarioFactionTechLevel.dll"
+          git add -- $assemblyPath
           git diff --cached --quiet
           if ($LASTEXITCODE -eq 0) {
-            Write-Host "The built assembly has no changes; no build commit is needed."
+            Write-Host "The built assembly is unchanged; no build commit is needed."
             exit 0
           }
 
+          $aboutPath = "About/About.xml"
+          $about = [System.IO.File]::ReadAllText($aboutPath)
+          $versionPattern = '(<modVersion\b[^>]*>)(\d+)\.(\d+)\.(\d+)(</modVersion>)'
+          $versionMatch = [regex]::Match($about, $versionPattern)
+          if (-not $versionMatch.Success) {
+            throw "Could not read modVersion from About/About.xml."
+          }
+
+          $nextPatch = [int](git rev-list --count HEAD) + 1
+          $newVersion = "$($versionMatch.Groups[2].Value).$($versionMatch.Groups[3].Value).$nextPatch"
+          $about = [regex]::Replace($about, $versionPattern, [System.Text.RegularExpressions.MatchEvaluator]{
+            param($match)
+            return $match.Groups[1].Value + $newVersion + $match.Groups[5].Value
+          })
+          [System.IO.File]::WriteAllText($aboutPath, $about, [System.Text.UTF8Encoding]::new($false))
+
+          $manifestPath = "About/Manifest.xml"
+          $manifest = [System.IO.File]::ReadAllText($manifestPath)
+          $manifest = [regex]::Replace($manifest, '(?i)(<version>)[^<]+(</version>)', "`$1$newVersion`$2", 1)
+          [System.IO.File]::WriteAllText($manifestPath, $manifest, [System.Text.UTF8Encoding]::new($false))
+
+          $modSyncPath = "About/ModSync.xml"
+          $modSync = [System.IO.File]::ReadAllText($modSyncPath)
+          $modSync = [regex]::Replace($modSync, '(?i)(<Version>)[^<]+(</Version>)', "`$1$newVersion`$2", 1)
+          [System.IO.File]::WriteAllText($modSyncPath, $modSync, [System.Text.UTF8Encoding]::new($false))
+
+          $rootChangelogPath = "CHANGELOG.txt"
+          $rootChangelog = [System.IO.File]::ReadAllText($rootChangelogPath)
+          $rootChangelog = "v$newVersion`n- [빌드] RimWorld 1.7 Release DLL을 .NET SDK 10과 RimWorldModBase 참조 DLL로 재빌드하고 저장소 산출물에 반영.`n`n" + $rootChangelog
+          [System.IO.File]::WriteAllText($rootChangelogPath, $rootChangelog, [System.Text.UTF8Encoding]::new($false))
+
+          $modChangelogPath = "About/Changelog.txt"
+          $modChangelog = [System.IO.File]::ReadAllText($modChangelogPath)
+          $modChangelog = "$newVersion - Rebuilt the RimWorld 1.7 Release assembly.`n`n" + $modChangelog
+          [System.IO.File]::WriteAllText($modChangelogPath, $modChangelog, [System.Text.UTF8Encoding]::new($false))
+
+          git add -- $assemblyPath $aboutPath $manifestPath $modSyncPath $rootChangelogPath $modChangelogPath
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -m "Build: update RimWorld 1.7 assembly [skip ci]"
           if ($LASTEXITCODE -ne 0) {
             exit $LASTEXITCODE
